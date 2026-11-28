@@ -1,16 +1,22 @@
 import Link from "next/link";
 
-export function Footer() {
+export function Footer({
+  storeName,
+  tagline,
+}: {
+  storeName: string;
+  tagline: string | null;
+}) {
   return (
     <footer className="mt-auto bg-[var(--ink)] text-white">
       <div className="mx-auto grid max-w-6xl gap-10 px-4 py-14 sm:grid-cols-[1.4fr_1fr_1fr]">
         <div>
           <p className="font-display text-2xl font-bold tracking-tight">
-            PhoneStore
+            {storeName}
           </p>
           <p className="mt-3 max-w-sm text-sm leading-relaxed text-white/55">
-            Curated flagship and midrange smartphones with transparent pricing
-            and reliable fulfillment.
+            {tagline ??
+              "Curated flagship and midrange smartphones with transparent pricing and reliable fulfillment."}
           </p>
         </div>
         <div>
@@ -51,8 +57,10 @@ export function Footer() {
       </div>
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4 text-xs text-white/40">
-          <span>© {new Date().getFullYear()} PhoneStore</span>
-          <span>Premium smartphones, straightforward buying</span>
+          <span>
+            © {new Date().getFullYear()} {storeName}
+          </span>
+          <span>{tagline ?? "Premium smartphones, straightforward buying"}</span>
         </div>
       </div>
     </footer>

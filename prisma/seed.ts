@@ -256,13 +256,261 @@ const phones = [
       battery: "5500mAh",
     },
   },
+  {
+    name: "iPhone 15 Pro Max",
+    slug: "iphone-15-pro-max",
+    brand: "Apple",
+    description:
+      "Previous-generation Pro Max with titanium build, Action button, and 5x telephoto zoom.",
+    price: 1099,
+    compareAtPrice: 1199,
+    stock: 20,
+    imageUrl:
+      "https://images.unsplash.com/photo-1695048133142-1a20484d2569?w=800&q=80",
+    storageGb: 256,
+    color: "Blue Titanium",
+    featured: false,
+    specs: {
+      display: "6.7-inch Super Retina XDR",
+      chip: "A17 Pro",
+      camera: "48MP Fusion + 5x telephoto",
+      battery: "Up to 29 hours video",
+    },
+  },
+  {
+    name: "Samsung Galaxy Z Fold 6",
+    slug: "samsung-galaxy-z-fold-6",
+    brand: "Samsung",
+    description:
+      "Foldable flagship with a large inner canvas, multitasking, and Galaxy AI on both screens.",
+    price: 1899,
+    compareAtPrice: 1999,
+    stock: 10,
+    imageUrl:
+      "https://images.unsplash.com/photo-1610945264816-c92ab44ddd34?w=800&q=80",
+    storageGb: 512,
+    color: "Navy",
+    featured: true,
+    specs: {
+      display: "7.6-inch foldable Dynamic AMOLED",
+      chip: "Snapdragon 8 Gen 3",
+      camera: "50MP triple",
+      battery: "4400mAh",
+    },
+  },
+  {
+    name: "Samsung Galaxy A55",
+    slug: "samsung-galaxy-a55",
+    brand: "Samsung",
+    description:
+      "Midrange daily driver with Samsung Knox security, solid cameras, and IP67 water resistance.",
+    price: 449,
+    compareAtPrice: 499,
+    stock: 45,
+    imageUrl:
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=800&q=80",
+    storageGb: 128,
+    color: "Awesome Iceblue",
+    featured: false,
+    specs: {
+      display: "6.6-inch Super AMOLED",
+      chip: "Exynos 1480",
+      camera: "50MP triple",
+      battery: "5000mAh",
+    },
+  },
+  {
+    name: "Google Pixel 8a",
+    slug: "google-pixel-8a",
+    brand: "Google",
+    description:
+      "Affordable Pixel with flagship-level AI photo editing and seven years of updates.",
+    price: 499,
+    compareAtPrice: 549,
+    stock: 38,
+    imageUrl:
+      "https://images.unsplash.com/photo-1598327105666-5b89351aff97?w=800&q=80",
+    storageGb: 128,
+    color: "Aloe",
+    featured: false,
+    specs: {
+      display: "6.1-inch OLED 120Hz",
+      chip: "Google Tensor G3",
+      camera: "64MP dual",
+      battery: "4492mAh",
+    },
+  },
+  {
+    name: "Motorola Edge 50 Pro",
+    slug: "motorola-edge-50-pro",
+    brand: "Motorola",
+    description:
+      "Slim flagship with pantone-validated color, 125W turbo charging, and a curved OLED display.",
+    price: 699,
+    compareAtPrice: 749,
+    stock: 24,
+    imageUrl:
+      "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=800&q=80",
+    storageGb: 256,
+    color: "Luxe Lavender",
+    featured: false,
+    specs: {
+      display: "6.7-inch pOLED 144Hz",
+      chip: "Snapdragon 7 Gen 3",
+      camera: "50MP triple",
+      battery: "4500mAh",
+    },
+  },
+  {
+    name: "OPPO Find X7 Ultra",
+    slug: "oppo-find-x7-ultra",
+    brand: "OPPO",
+    description:
+      "Dual periscope telephoto system, Hasselblad color science, and premium build for mobile creators.",
+    price: 1199,
+    compareAtPrice: 1299,
+    stock: 14,
+    imageUrl:
+      "https://images.unsplash.com/photo-1580910051074-3eb694886505?w=800&q=80",
+    storageGb: 512,
+    color: "Ocean Blue",
+    featured: false,
+    specs: {
+      display: "6.82-inch LTPO AMOLED",
+      chip: "Snapdragon 8 Gen 3",
+      camera: "50MP Hasselblad quad",
+      battery: "5000mAh",
+    },
+  },
+  {
+    name: "Honor Magic6 Pro",
+    slug: "honor-magic6-pro",
+    brand: "Honor",
+    description:
+      "Eye-tracking AI, a bright quad-curved display, and reliable battery life in a sleek package.",
+    price: 899,
+    compareAtPrice: 999,
+    stock: 19,
+    imageUrl:
+      "https://images.unsplash.com/photo-1565849904461-04a58ad377e0?w=800&q=80",
+    storageGb: 256,
+    color: "Epi Green",
+    featured: false,
+    specs: {
+      display: "6.8-inch LTPO OLED",
+      chip: "Snapdragon 8 Gen 3",
+      camera: "50MP triple periscope",
+      battery: "5600mAh",
+    },
+  },
+  {
+    name: "vivo X100 Pro",
+    slug: "vivo-x100-pro",
+    brand: "vivo",
+    description:
+      "Zeiss optics and a large imaging sensor tuned for portraits and low-light street photography.",
+    price: 949,
+    compareAtPrice: 1049,
+    stock: 16,
+    imageUrl:
+      "https://images.unsplash.com/photo-1574944985070-8f3ebc6b79d2?w=800&q=80",
+    storageGb: 512,
+    color: "Asteroid Black",
+    featured: false,
+    specs: {
+      display: "6.78-inch LTPO AMOLED",
+      chip: "Dimensity 9300",
+      camera: "50MP Zeiss triple",
+      battery: "5400mAh",
+    },
+  },
+  {
+    name: "OnePlus Nord 4",
+    slug: "oneplus-nord-4",
+    brand: "OnePlus",
+    description:
+      "Metal unibody midranger with fast charging, smooth OxygenOS, and a bright flat AMOLED screen.",
+    price: 399,
+    compareAtPrice: 449,
+    stock: 42,
+    imageUrl:
+      "https://images.unsplash.com/photo-1510557880182-3d4d3cba35a5?w=800&q=80",
+    storageGb: 256,
+    color: "Mercurial Silver",
+    featured: false,
+    specs: {
+      display: "6.74-inch AMOLED 120Hz",
+      chip: "Snapdragon 7+ Gen 3",
+      camera: "50MP dual",
+      battery: "5500mAh",
+    },
+  },
+  {
+    name: "Fairphone 5",
+    slug: "fairphone-5",
+    brand: "Fairphone",
+    description:
+      "Modular, repairable smartphone focused on longevity with ethically sourced materials.",
+    price: 599,
+    compareAtPrice: 649,
+    stock: 22,
+    imageUrl:
+      "https://images.unsplash.com/photo-1523206489230-c012c64b2b48?w=800&q=80",
+    storageGb: 256,
+    color: "Transparent",
+    featured: false,
+    specs: {
+      display: "6.46-inch OLED",
+      chip: "QCM6490",
+      camera: "50MP dual",
+      battery: "4200mAh",
+    },
+  },
+  {
+    name: "Nokia G42 5G",
+    slug: "nokia-g42-5g",
+    brand: "Nokia",
+    description:
+      "Durable budget 5G phone with clean Android, replaceable back covers, and long software support.",
+    price: 249,
+    compareAtPrice: 279,
+    stock: 55,
+    imageUrl:
+      "https://images.unsplash.com/photo-1592899677977-9c10ca588bbd?w=800&q=80",
+    storageGb: 128,
+    color: "So Purple",
+    featured: false,
+    specs: {
+      display: "6.56-inch IPS 90Hz",
+      chip: "Snapdragon 480+",
+      camera: "50MP triple",
+      battery: "5000mAh",
+    },
+  },
 ];
+
+const defaultStoreSettings = {
+  id: "default",
+  storeName: "PhoneStore",
+  tagline: "Premium smartphones, straightforward buying",
+  supportEmail: "support@phonestore.com",
+  supportPhone: "+1 (555) 012-3456",
+  address: "100 Market Street",
+  city: "San Francisco",
+  postalCode: "94105",
+  currency: "USD",
+  shippingFee: 15,
+  freeShippingThreshold: 500,
+  isOpen: true,
+  announcement: "Free shipping on orders over $500 — use code WELCOME at checkout.",
+};
 
 async function main() {
   await prisma.orderItem.deleteMany();
   await prisma.order.deleteMany();
   await prisma.cartItem.deleteMany();
   await prisma.product.deleteMany();
+  await prisma.storeSettings.deleteMany();
   await prisma.user.deleteMany();
 
   const adminPassword = await bcrypt.hash("admin123", 10);
@@ -295,7 +543,13 @@ async function main() {
     });
   }
 
-  console.log(`Seeded ${phones.length} phones and 2 users.`);
+  await prisma.storeSettings.create({
+    data: defaultStoreSettings,
+  });
+
+  console.log(
+    `Seeded ${phones.length} phones, default store settings, and 2 users.`,
+  );
 }
 
 main()

@@ -65,23 +65,24 @@ model CartItem {
 }
 
 model Order {
-  id             String      @id @default(cuid())
-  userId         String
-  status         OrderStatus @default(PENDING)
-  subtotal       Float
-  shippingFee    Float       @default(0)
-  total          Float
-  fullName       String
-  phone          String
-  addressLine1   String
-  addressLine2   String?
-  city           String
-  postalCode     String
-  paymentMethod  String      @default("COD")
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
-  user           User        @relation(fields: [userId], references: [id], onDelete: Cascade)
-  items          OrderItem[]
+  id                      String      @id @default(cuid())
+  userId                  String
+  status                  OrderStatus @default(PENDING)
+  subtotal                Float
+  shippingFee             Float       @default(0)
+  total                   Float
+  fullName                String
+  phone                   String
+  addressLine1            String
+  addressLine2            String?
+  city                    String
+  postalCode              String
+  paymentMethod           String      @default("COD")
+  stripeCheckoutSessionId String?     @unique
+  createdAt               DateTime    @default(now())
+  updatedAt               DateTime    @updatedAt
+  user                    User        @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items                   OrderItem[]
 }
 
 model OrderItem {
@@ -93,4 +94,21 @@ model OrderItem {
   quantity    Int
   order       Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
   product     Product? @relation(fields: [productId], references: [id], onDelete: SetNull)
+}
+
+model StoreSettings {
+  id                    String   @id @default("default")
+  storeName             String
+  tagline               String?
+  supportEmail          String
+  supportPhone          String?
+  address               String?
+  city                  String?
+  postalCode            String?
+  currency              String   @default("USD")
+  shippingFee           Float    @default(15)
+  freeShippingThreshold Float?
+  isOpen                Boolean  @default(true)
+  announcement          String?
+  updatedAt             DateTime @updatedAt
 }

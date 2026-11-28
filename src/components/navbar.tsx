@@ -4,7 +4,7 @@ import { getCartCount } from "@/actions/cart";
 import { logoutAction } from "@/actions/auth";
 import { Button } from "@/components/ui";
 
-export async function Navbar() {
+export async function Navbar({ storeName }: { storeName: string }) {
   const session = await auth();
   const cartCount = session?.user?.id
     ? await getCartCount(session.user.id)
@@ -17,7 +17,7 @@ export async function Navbar() {
           href="/"
           className="font-display text-xl font-bold tracking-tight text-white transition hover:opacity-90"
         >
-          PhoneStore
+          {storeName}
         </Link>
 
         <nav className="hidden items-center gap-7 text-sm font-medium text-white/70 md:flex">

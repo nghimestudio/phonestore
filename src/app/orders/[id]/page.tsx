@@ -14,17 +14,22 @@ const statusStyles: Record<string, string> = {
   CANCELLED: "bg-rose-50 text-rose-800",
 };
 
+type OrderDetailPageProps = {
+  params: Params;
+  searchParams: Promise<{ paid?: string }>;
+};
+
 export default async function OrderDetailPage({
   params,
-}: {
-  params: Params;
-}) {
+  searchParams,
+}: OrderDetailPageProps) {
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/login?callbackUrl=/orders");
   }
 
   const { id } = await params;
+  const { paid } = await searchParams;
   const order = await prisma.order.findUnique({
     where: { id },
     include: { items: true },
@@ -58,6 +63,12 @@ export default async function OrderDetailPage({
           </div>
           <Badge className={statusStyles[order.status]}>{order.status}</Badge>
         </div>
+
+        {paid === "1" && order.status === "PAID" ? (
+          <p className="mt-6 border border-[var(--accent)]/30 bg-[var(--accent)]/10 px-4 py-3 text-sm font-medium text-[var(--ink)]">
+            Payment confirmed. Thank you for your purchase.
+          </p>
+        ) : null}
 
         <div className="mt-8 grid gap-6 sm:grid-cols-2">
           <div>

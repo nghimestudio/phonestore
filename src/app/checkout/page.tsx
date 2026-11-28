@@ -4,21 +4,24 @@ import { auth } from "@/auth";
 import { placeOrderAction } from "@/actions/orders";
 import { CheckoutForm } from "@/components/checkout-form";
 import { Button } from "@/components/ui";
-import { prisma } from "@/lib/prisma";
+import { getCheckoutContext } from "@/lib/checkout-totals";
+import { isStripeConfigured } from "@/lib/stripe";
 import { formatPrice } from "@/lib/utils";
 
-const SHIPPING_FEE = 15;
+type CheckoutPageProps = {
+  searchParams: Promise<{ cancelled?: string }>;
+};
 
-export default async function CheckoutPage() {
+export default async function CheckoutPage({ searchParams }: CheckoutPageProps) {
   const session = await auth();
   if (!session?.user?.id) {
     redirect("/login?callbackUrl=/checkout");
   }
 
-  const items = await prisma.cartItem.findMany({
-    where: { userId: session.user.id },
-    include: { product: true },
-  });
+  const { cancelled } = await searchParams;
+  const { storeSettings, items, subtotal, shippingFee, total } =
+    await getCheckoutContext(session.user.id);
+  const stripeEnabled = isStripeConfigured();
 
   if (items.length === 0) {
     return (
@@ -34,12 +37,6 @@ export default async function CheckoutPage() {
     );
   }
 
-  const subtotal = items.reduce(
-    (sum, item) => sum + item.product.price * item.quantity,
-    0,
-  );
-  const total = subtotal + SHIPPING_FEE;
-
   return (
     <div className="mx-auto max-w-6xl px-4 py-12">
       <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[var(--accent)]">
@@ -52,8 +49,25 @@ export default async function CheckoutPage() {
         Enter shipping details and choose a payment method.
       </p>
 
+      {cancelled === "1" ? (
+        <p className="mt-4 text-sm text-[var(--muted)]">
+          Stripe checkout was cancelled. Your cart is unchanged.
+        </p>
+      ) : null}
+
+      {!storeSettings.isOpen ? (
+        <p className="mt-4 text-sm font-medium text-amber-800">
+          This store is currently closed to new orders.
+        </p>
+      ) : null}
+
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
-        <CheckoutForm action={placeOrderAction} />
+        <CheckoutForm
+          action={placeOrderAction}
+          stripeEnabled={stripeEnabled}
+          storeOpen={storeSettings.isOpen}
+          freeShippingThreshold={storeSettings.freeShippingThreshold}
+        />
 
         <aside className="h-fit border border-[var(--line)] bg-white p-5">
           <h2 className="font-display text-xl font-semibold text-[var(--ink)]">
@@ -81,7 +95,11 @@ export default async function CheckoutPage() {
             </div>
             <div className="flex justify-between">
               <span className="text-[var(--muted)]">Shipping</span>
-              <span>{formatPrice(SHIPPING_FEE)}</span>
+              <span>
+                {shippingFee === 0 && storeSettings.freeShippingThreshold != null
+                  ? "Free"
+                  : formatPrice(shippingFee)}
+              </span>
             </div>
             <div className="flex justify-between text-base font-semibold">
               <span>Total</span>

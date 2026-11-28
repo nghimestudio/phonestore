@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Geist_Mono, Outfit, Syne } from "next/font/google";
+import { AnnouncementBanner } from "@/components/announcement-banner";
 import { Footer } from "@/components/footer";
 import { Navbar } from "@/components/navbar";
+import { getStoreSettings } from "@/lib/store-settings";
 import "./globals.css";
 
 const display = Syne({
@@ -21,29 +23,38 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-export const metadata: Metadata = {
-  title: {
-    default: "PhoneStore — Premium Smartphones",
-    template: "%s | PhoneStore",
-  },
-  description:
-    "Shop the latest smartphones from Apple, Samsung, Google, Xiaomi, and more.",
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const store = await getStoreSettings();
+  return {
+    title: {
+      default: `${store.storeName} — Premium Smartphones`,
+      template: `%s | ${store.storeName}`,
+    },
+    description:
+      store.tagline ??
+      "Shop the latest smartphones from Apple, Samsung, Google, Xiaomi, and more.",
+  };
+}
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const store = await getStoreSettings();
+
   return (
     <html
       lang="en"
       className={`${display.variable} ${body.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
-        <Navbar />
+        {store.announcement ? (
+          <AnnouncementBanner message={store.announcement} />
+        ) : null}
+        <Navbar storeName={store.storeName} />
         <main className="flex-1">{children}</main>
-        <Footer />
+        <Footer storeName={store.storeName} tagline={store.tagline} />
       </body>
     </html>
   );
