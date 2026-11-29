@@ -3,7 +3,7 @@
 import bcrypt from "bcryptjs";
 import { AuthError } from "next-auth";
 import { redirect } from "next/navigation";
-import { signIn, signOut } from "@/auth";
+import { isGoogleAuthEnabled, signIn, signOut } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { registerSchema } from "@/lib/validators";
 
@@ -83,4 +83,13 @@ export async function loginAction(
 
 export async function logoutAction() {
   await signOut({ redirectTo: "/" });
+}
+
+export async function googleLoginAction(formData: FormData) {
+  if (!isGoogleAuthEnabled()) {
+    throw new Error("Google sign-in is not configured");
+  }
+
+  const callbackUrl = String(formData.get("callbackUrl") ?? "/");
+  await signIn("google", { redirectTo: callbackUrl || "/" });
 }

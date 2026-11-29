@@ -1,8 +1,12 @@
 import Link from "next/link";
 import { registerAction } from "@/actions/auth";
+import { isGoogleAuthEnabled } from "@/auth";
 import { AuthForm } from "@/components/auth-form";
+import { GoogleSignInButton } from "@/components/google-sign-in-button";
 
 export default function RegisterPage() {
+  const showGoogle = isGoogleAuthEnabled();
+
   return (
     <div className="mx-auto grid min-h-[75vh] max-w-6xl items-center gap-10 px-4 py-12 lg:grid-cols-2">
       <div className="hidden lg:block">
@@ -21,7 +25,17 @@ export default function RegisterPage() {
         <p className="mt-2 text-sm text-[var(--muted)]">
           Join PhoneStore in under a minute.
         </p>
-        <div className="mt-7">
+        <div className="mt-7 space-y-4">
+          {showGoogle ? (
+            <>
+              <GoogleSignInButton />
+              <div className="flex items-center gap-3 text-xs uppercase tracking-wide text-[var(--muted)]">
+                <span className="h-px flex-1 bg-[var(--line)]" />
+                or
+                <span className="h-px flex-1 bg-[var(--line)]" />
+              </div>
+            </>
+          ) : null}
           <AuthForm action={registerAction} mode="register" />
         </div>
         <p className="mt-5 text-center text-sm text-[var(--muted)]">
